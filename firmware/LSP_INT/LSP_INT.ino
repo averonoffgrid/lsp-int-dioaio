@@ -2,7 +2,7 @@
     Kontroler modbus,
     Sterowanie transceiver PIN4
     ID tymczasowo stale, przepiac na dipswitch
-    BR 9600 8 none
+    BR 19200 8N2 (v1.4.0)
 */
 #warning dodac szerszy zakres dla IO po I2C
 
@@ -26,7 +26,7 @@ volatile uint8_t SLAVE_ID = DEFAULT_ID;
 /* slave id = 1, control-pin = 8, baud = 9600
 */
 #define CTRL_PIN 4
-#define BAUDRATE 9600 //Maxymalna wartosc 115200bps
+#define BAUDRATE 19200 // LSP-INT v1.4.0: AVERON RS485 19200 8N2
 #define SOFT_DATE  3122
 
 
@@ -891,7 +891,7 @@ void ModbusConfigurationSetup(void){
 	
 	
 		//wylaczony zapis do eeproma 
-    Serial1.begin(BAUDRATE); //USTAWIONE NA SZTYWNO
+    Serial1.begin(BAUDRATE, SERIAL_8N2); // AVERON RS485: 8 data, no parity, 2 stop bits
     slave.begin(BAUDRATE);
 	
 	
