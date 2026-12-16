@@ -91,7 +91,7 @@ private:
     uint8_t _unitAddress = MODBUS_DEFAULT_UNIT_ADDRESS;
 
     uint16_t _halfCharTimeInMicroSecond;
-    uint64_t _lastCommunicationTime;
+    uint32_t _lastCommunicationTime; // micros() on AVR; elapsed arithmetic across rollover
     
     uint8_t _requestBuffer[MODBUS_MAX_BUFFER];
     uint16_t _requestBufferLength = 0;
