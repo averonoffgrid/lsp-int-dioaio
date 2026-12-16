@@ -120,12 +120,11 @@ void Modbus::begin(uint64_t boudrate)
     }
     else
     {
-        _halfCharTimeInMicroSecond = 5000000 / boudrate; // 0.5T
+        _halfCharTimeInMicroSecond = (5500000ULL + boudrate - 1) / boudrate; // 0.5T, 11-bit 8N2 character, round up
     }
 
-    // set the last received time to 3.5T on the future to ignore
-    // request currently in the middle of transmission
-    _lastCommunicationTime = micros() + (_halfCharTimeInMicroSecond * MODBUS_FULL_SILENCE_MULTIPLIER);
+    // Wait for observed bus silence after initialization.
+    _lastCommunicationTime = micros();
 
     // sets the request buffer length to zero
     _requestBufferLength = 0;
@@ -147,6 +146,13 @@ uint8_t Modbus::poll()
 
     // wait for one complete request packet
     if (!Modbus::readRequest())
+    {
+        return 0;
+    }
+
+    // Never dispatch another slave's frame on the shared bus.
+    if (_requestBuffer[MODBUS_ADDRESS_INDEX] != _unitAddress &&
+        _requestBuffer[MODBUS_ADDRESS_INDEX] != MODBUS_BROADCAST_ADDRESS)
     {
         return 0;
     }
@@ -446,8 +452,8 @@ bool Modbus::readRequest()
         // if not yet started reading
         if (!_isRequestBufferReading)
         {
-            // And it already took 1.5T from the last message
-            if ((micros() - _lastCommunicationTime) > (_halfCharTimeInMicroSecond * MODBUS_HALF_SILENCE_MULTIPLIER))
+            // Start a new frame only after observed t3.5 silence
+            if (uint32_t(micros() - _lastCommunicationTime) >= (_halfCharTimeInMicroSecond * MODBUS_FULL_SILENCE_MULTIPLIER))
             {
                 // start reading and clear buffer
                 _requestBufferLength = 0;
@@ -499,8 +505,8 @@ bool Modbus::readRequest()
     }
     else
     {
-        // if we are in reading but no data is available for 1.5T; this request is completed
-        if (_isRequestBufferReading && ((micros() - _lastCommunicationTime) > (_halfCharTimeInMicroSecond * MODBUS_HALF_SILENCE_MULTIPLIER)))
+        // Complete the frame after observed t3.5 silence, not t1.5
+        if (_isRequestBufferReading && (uint32_t(micros() - _lastCommunicationTime) >= (_halfCharTimeInMicroSecond * MODBUS_FULL_SILENCE_MULTIPLIER)))
         {
             // allow for new requests to be processed
             _isRequestBufferReading = false;
@@ -740,7 +746,7 @@ uint16_t Modbus::writeResponse()
     // if this is supposed to be the first write
     if (_responseBufferWriteIndex == 0) {
         // if we still need to wait
-        if ((micros() - _lastCommunicationTime) <= (_halfCharTimeInMicroSecond * MODBUS_HALF_SILENCE_MULTIPLIER))
+        if (uint32_t(micros() - _lastCommunicationTime) < (_halfCharTimeInMicroSecond * MODBUS_FULL_SILENCE_MULTIPLIER))
         {
             // ignore
             return 0;
@@ -807,7 +813,7 @@ uint16_t Modbus::writeResponse()
     }
 
     if (_responseBufferWriteIndex >= _responseBufferLength &&
-        (micros() - _lastCommunicationTime) > (_halfCharTimeInMicroSecond * MODBUS_HALF_SILENCE_MULTIPLIER)) {
+        uint32_t(micros() - _lastCommunicationTime) >= (_halfCharTimeInMicroSecond * MODBUS_HALF_SILENCE_MULTIPLIER)) {
 
         // end transmission
         if (_transmissionControlPin > MODBUS_CONTROL_PIN_NONE) {
