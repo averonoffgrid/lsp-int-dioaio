@@ -1,0 +1,186 @@
+﻿typ;adres_0_based;hex;symbol;dostep;uwagi
+coil;0;0x0000;PIN_TK1_SET;R/W;"triak; 1=ON, 0=OFF; EEPROM, odczyt nastawy nie sprzężenie zwrotne"
+coil;1;0x0001;PIN_TK2_SET;R/W;"triak; 1=ON, 0=OFF; EEPROM, odczyt nastawy nie sprzężenie zwrotne"
+coil;2;0x0002;PIN_TK3_SET;R/W;"triak; 1=ON, 0=OFF; EEPROM, odczyt nastawy nie sprzężenie zwrotne"
+coil;3;0x0003;PIN_TK4_SET;R/W;"triak; 1=ON, 0=OFF; EEPROM, odczyt nastawy nie sprzężenie zwrotne"
+coil;4;0x0004;DIGITAL_PIN1_COUNTER_RESET;W;"reset licznika; kod wykonuje reset również przy zapisie 0"
+coil;5;0x0005;DIGITAL_PIN2_COUNTER_RESET;W;"reset licznika; kod wykonuje reset również przy zapisie 0"
+coil;6;0x0006;DIGITAL_PIN3_COUNTER_RESET;W;"reset licznika; kod wykonuje reset również przy zapisie 0"
+coil;7;0x0007;DIGITAL_PIN4_COUNTER_RESET;W;"reset licznika; kod wykonuje reset również przy zapisie 0"
+coil;8;0x0008;DIGITAL_PIN5_COUNTER_RESET;W;"reset licznika; kod wykonuje reset również przy zapisie 0"
+coil;9;0x0009;DIGITAL_PIN1_STAT;R;DI aktywne niskim stanem
+coil;10;0x000A;DIGITAL_PIN2_STAT;R;DI aktywne niskim stanem
+coil;11;0x000B;DIGITAL_PIN3_STAT;R;DI aktywne niskim stanem
+coil;12;0x000C;DIGITAL_PIN4_STAT;R;DI aktywne niskim stanem
+coil;13;0x000D;DIGITAL_PIN5_STAT;R;DI aktywne niskim stanem
+coil;14;0x000E;DIGITAL_PIN1_CONFIG;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;15;0x000F;DIGITAL_PIN2_CONFIG;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;16;0x0010;DIGITAL_PIN3_CONFIG;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;17;0x0011;DIGITAL_PIN4_CONFIG;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;18;0x0012;DIGITAL_PIN5_CONFIG;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;19;0x0013;DIGITAL_PIN1_RISING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;20;0x0014;DIGITAL_PIN2_RISING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;21;0x0015;DIGITAL_PIN3_RISING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;22;0x0016;DIGITAL_PIN4_RISING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;23;0x0017;DIGITAL_PIN5_RISING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;24;0x0018;DIGITAL_PIN1_FALLING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;25;0x0019;DIGITAL_PIN2_FALLING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;26;0x001A;DIGITAL_PIN3_FALLING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;27;0x001B;DIGITAL_PIN4_FALLING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;28;0x001C;DIGITAL_PIN5_FALLING;niezaimplementowany;enum bez obsługi w callbackach V4
+coil;29;0x001D;REMOVE_DS_1;W;usuń czujnik z pamięci (1)
+coil;30;0x001E;REMOVE_DS_2;W;usuń czujnik z pamięci (1)
+coil;31;0x001F;REMOVE_DS_3;W;usuń czujnik z pamięci (1)
+coil;32;0x0020;REMOVE_DS_4;W;usuń czujnik z pamięci (1)
+coil;33;0x0021;REMOVE_DS_5;W;usuń czujnik z pamięci (1)
+coil;34;0x0022;REMOVE_DS_6;W;usuń czujnik z pamięci (1)
+coil;35;0x0023;REMOVE_DS_7;W;usuń czujnik z pamięci (1)
+coil;36;0x0024;REMOVE_DS_8;W;usuń czujnik z pamięci (1)
+coil;37;0x0025;REMOVE_DS_9;W;usuń czujnik z pamięci (1)
+coil;38;0x0026;REMOVE_DS_10;W;usuń czujnik z pamięci (1)
+coil;39;0x0027;REMOVE_DS_11;W;usuń czujnik z pamięci (1)
+coil;40;0x0028;REMOVE_DS_12;W;usuń czujnik z pamięci (1)
+coil;41;0x0029;REMOVE_DS_13;W;usuń czujnik z pamięci (1)
+coil;42;0x002A;REMOVE_DS_14;W;usuń czujnik z pamięci (1)
+coil;43;0x002B;REMOVE_DS_15;W;usuń czujnik z pamięci (1)
+coil;44;0x002C;REMOVE_DS_16;W;usuń czujnik z pamięci (1)
+coil;45;0x002D;REMOVE_DS_ALL;W;usuń wszystkie czujniki (1)
+coil;46;0x002E;FACTORY_RESET_DEVICE;W;factory reset (1)
+holding;0;0x0000;DS_ROMCODE_SENSOR1_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;1;0x0001;DS_ROMCODE_SENSOR1_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;2;0x0002;DS_ROMCODE_SENSOR1_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;3;0x0003;DS_ROMCODE_SENSOR1_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;4;0x0004;DS_ROMCODE_SENSOR2_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;5;0x0005;DS_ROMCODE_SENSOR2_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;6;0x0006;DS_ROMCODE_SENSOR2_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;7;0x0007;DS_ROMCODE_SENSOR2_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;8;0x0008;DS_ROMCODE_SENSOR3_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;9;0x0009;DS_ROMCODE_SENSOR3_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;10;0x000A;DS_ROMCODE_SENSOR3_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;11;0x000B;DS_ROMCODE_SENSOR3_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;12;0x000C;DS_ROMCODE_SENSOR4_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;13;0x000D;DS_ROMCODE_SENSOR4_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;14;0x000E;DS_ROMCODE_SENSOR4_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;15;0x000F;DS_ROMCODE_SENSOR4_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;16;0x0010;DS_ROMCODE_SENSOR5_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;17;0x0011;DS_ROMCODE_SENSOR5_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;18;0x0012;DS_ROMCODE_SENSOR5_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;19;0x0013;DS_ROMCODE_SENSOR5_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;20;0x0014;DS_ROMCODE_SENSOR6_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;21;0x0015;DS_ROMCODE_SENSOR6_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;22;0x0016;DS_ROMCODE_SENSOR6_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;23;0x0017;DS_ROMCODE_SENSOR6_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;24;0x0018;DS_ROMCODE_SENSOR7_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;25;0x0019;DS_ROMCODE_SENSOR7_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;26;0x001A;DS_ROMCODE_SENSOR7_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;27;0x001B;DS_ROMCODE_SENSOR7_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;28;0x001C;DS_ROMCODE_SENSOR8_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;29;0x001D;DS_ROMCODE_SENSOR8_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;30;0x001E;DS_ROMCODE_SENSOR8_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;31;0x001F;DS_ROMCODE_SENSOR8_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;32;0x0020;DS_ROMCODE_SENSOR9_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;33;0x0021;DS_ROMCODE_SENSOR9_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;34;0x0022;DS_ROMCODE_SENSOR9_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;35;0x0023;DS_ROMCODE_SENSOR9_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;36;0x0024;DS_ROMCODE_SENSOR10_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;37;0x0025;DS_ROMCODE_SENSOR10_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;38;0x0026;DS_ROMCODE_SENSOR10_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;39;0x0027;DS_ROMCODE_SENSOR10_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;40;0x0028;DS_ROMCODE_SENSOR11_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;41;0x0029;DS_ROMCODE_SENSOR11_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;42;0x002A;DS_ROMCODE_SENSOR11_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;43;0x002B;DS_ROMCODE_SENSOR11_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;44;0x002C;DS_ROMCODE_SENSOR12_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;45;0x002D;DS_ROMCODE_SENSOR12_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;46;0x002E;DS_ROMCODE_SENSOR12_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;47;0x002F;DS_ROMCODE_SENSOR12_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;48;0x0030;DS_ROMCODE_SENSOR13_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;49;0x0031;DS_ROMCODE_SENSOR13_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;50;0x0032;DS_ROMCODE_SENSOR13_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;51;0x0033;DS_ROMCODE_SENSOR13_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;52;0x0034;DS_ROMCODE_SENSOR14_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;53;0x0035;DS_ROMCODE_SENSOR14_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;54;0x0036;DS_ROMCODE_SENSOR14_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;55;0x0037;DS_ROMCODE_SENSOR14_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;56;0x0038;DS_ROMCODE_SENSOR15_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;57;0x0039;DS_ROMCODE_SENSOR15_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;58;0x003A;DS_ROMCODE_SENSOR15_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;59;0x003B;DS_ROMCODE_SENSOR15_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;60;0x003C;DS_ROMCODE_SENSOR16_0;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;61;0x003D;DS_ROMCODE_SENSOR16_1;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;62;0x003E;DS_ROMCODE_SENSOR16_2;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;63;0x003F;DS_ROMCODE_SENSOR16_3;R;ROM DS: 4 słowa na czujnik, MSB pierwsze
+holding;64;0x0040;DS_SENSOR1;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;65;0x0041;DS_SENSOR2;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;66;0x0042;DS_SENSOR3;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;67;0x0043;DS_SENSOR4;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;68;0x0044;DS_SENSOR5;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;69;0x0045;DS_SENSOR6;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;70;0x0046;DS_SENSOR7;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;71;0x0047;DS_SENSOR8;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;72;0x0048;DS_SENSOR9;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;73;0x0049;DS_SENSOR10;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;74;0x004A;DS_SENSOR11;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;75;0x004B;DS_SENSOR12;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;76;0x004C;DS_SENSOR13;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;77;0x004D;DS_SENSOR14;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;78;0x004E;DS_SENSOR15;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;79;0x004F;DS_SENSOR16;R;"getTemp()/16; skala zależna od wersji DallasTemperature; FFFF deklaruje brak"
+holding;80;0x0050;ANALOG_OUTPUT1;R/W;"0..1000 nastawa AO; PWM 8-bit, EEPROM"
+holding;81;0x0051;ANALOG_OUTPUT2;R/W;"0..1000 nastawa AO; PWM 8-bit, EEPROM"
+holding;82;0x0052;ANALOG_INPUT1;R;ADC raw 0..1023, kalibracja potrzebna
+holding;83;0x0053;ANALOG_INPUT2;R;ADC raw 0..1023, kalibracja potrzebna
+holding;84;0x0054;DIGITAL_PIN1_COUNTER_H;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;85;0x0055;DIGITAL_PIN1_COUNTER_L;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;86;0x0056;DIGITAL_PIN1_DIVIDER;R/W;dzielnik 1..10000
+holding;87;0x0057;DIGITAL_PIN2_COUNTER_H;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;88;0x0058;DIGITAL_PIN2_COUNTER_L;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;89;0x0059;DIGITAL_PIN2_DIVIDER;R/W;dzielnik 1..10000
+holding;90;0x005A;DIGITAL_PIN3_COUNTER_H;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;91;0x005B;DIGITAL_PIN3_COUNTER_L;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;92;0x005C;DIGITAL_PIN3_DIVIDER;R/W;dzielnik 1..10000
+holding;93;0x005D;DIGITAL_PIN4_COUNTER_H;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;94;0x005E;DIGITAL_PIN4_COUNTER_L;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;95;0x005F;DIGITAL_PIN4_DIVIDER;R/W;dzielnik 1..10000
+holding;96;0x0060;DIGITAL_PIN5_COUNTER_H;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;97;0x0061;DIGITAL_PIN5_COUNTER_L;R;licznik po dzielniku, błąd rzutowania na AVR int
+holding;98;0x0062;DIGITAL_PIN5_DIVIDER;R/W;dzielnik 1..10000
+holding;99;0x0063;PCF_ADDRESS_0;R;PCF8575 adres logiczny 0..7, FF brak
+holding;100;0x0064;PCF_ADDRESS_1;R;PCF8575 adres logiczny 0..7, FF brak
+holding;101;0x0065;PCF_ADDRESS_2;R;PCF8575 adres logiczny 0..7, FF brak
+holding;102;0x0066;PCF_ADDRESS_3;R;PCF8575 adres logiczny 0..7, FF brak
+holding;103;0x0067;PCF_ADDRESS_4;R;PCF8575 adres logiczny 0..7, FF brak
+holding;104;0x0068;PCF_ADDRESS_5;R;PCF8575 adres logiczny 0..7, FF brak
+holding;105;0x0069;PCF_ADDRESS_6;R;PCF8575 adres logiczny 0..7, FF brak
+holding;106;0x006A;PCF_ADDRESS_7;R;PCF8575 adres logiczny 0..7, FF brak
+holding;107;0x006B;PCF_DIRECTION_0;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;108;0x006C;PCF_DIRECTION_1;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;109;0x006D;PCF_DIRECTION_2;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;110;0x006E;PCF_DIRECTION_3;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;111;0x006F;PCF_DIRECTION_4;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;112;0x0070;PCF_DIRECTION_5;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;113;0x0071;PCF_DIRECTION_6;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;114;0x0072;PCF_DIRECTION_7;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;115;0x0073;PCF_VALUE_0;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;116;0x0074;PCF_VALUE_1;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;117;0x0075;PCF_VALUE_2;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;118;0x0076;PCF_VALUE_3;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;119;0x0077;PCF_VALUE_4;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;120;0x0078;PCF_VALUE_5;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;121;0x0079;PCF_VALUE_6;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;122;0x007A;PCF_VALUE_7;R/W;"PCF8575; implementacja kierunku wymaga naprawy"
+holding;123;0x007B;SOFT_VERSION;R;SOFT_DATE=3122
+holding;124;0x007C;USART_SPEED;R;BAUDRATE=9600
+holding;125;0x007D;SLAVE_ID_EVENT;R;SLAVE_ID=24
+holding;126;0x007E;INTERNAL_TEMPERATURE_ATMEGA;R;"temperatura MCU; kod mnoży przez 10"
+holding;127;0x007F;WINDDIR_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;128;0x0080;WINDDIR2M_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;129;0x0081;WINDSPEED_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;130;0x0082;WINDSPEED2M_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;131;0x0083;HUMIDITY_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;132;0x0084;TEMPERATURE_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;133;0x0085;TEMPERATURE_CHILL_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;134;0x0086;RAININ_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;135;0x0087;DAILYRAININ_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;136;0x0088;PRESSURE_EVENT;niezaimplementowany;enum pogodowy bez callbacku
+holding;137;0x0089;LIGHT_EVENT;niezaimplementowany;enum pogodowy bez callbacku
