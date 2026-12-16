@@ -7,6 +7,7 @@
 #warning dodac szerszy zakres dla IO po I2C
 
 #include <EEPROM.h>
+#include <math.h>
 #include "src/ModbusSlave.h"
 #include "src/definitions.h"
 #include "src/addresses.h"
@@ -27,7 +28,7 @@ volatile uint8_t SLAVE_ID = DEFAULT_ID;
 */
 #define CTRL_PIN 4
 #define BAUDRATE 19200 // LSP-INT v1.4.0: AVERON RS485 19200 8N2
-#define SOFT_DATE  3122
+#define SOFT_DATE  3123
 
 
 #define PIN_MODE_INPUT 0
@@ -174,27 +175,27 @@ void setup(void) {
 	EEPROM.get(DIGITAL_PIN4_DIVIDER_EE * 2, PIN4divider);
 	EEPROM.get(DIGITAL_PIN5_DIVIDER_EE * 2, PIN5divider);
 
-	if (PIN1divider == 0 || PIN1divider >= 10000) {
+	if (PIN1divider == 0 || PIN1divider > 10000) {
 		PIN1divider = 1;
 		EEPROM.put(DIGITAL_PIN1_DIVIDER_EE * 2, PIN1divider);
 	}
 	
-	if (PIN2divider == 0 || PIN2divider >= 10000) {
+	if (PIN2divider == 0 || PIN2divider > 10000) {
 		PIN2divider = 1;
 		EEPROM.put(DIGITAL_PIN2_DIVIDER_EE * 2, PIN2divider);
 	}
 	
-	if (PIN3divider == 0 || PIN3divider >= 10000) {
+	if (PIN3divider == 0 || PIN3divider > 10000) {
 		PIN3divider = 1;
 		EEPROM.put(DIGITAL_PIN3_DIVIDER_EE * 2, PIN3divider);
 	}
 	
-	if (PIN4divider == 0 || PIN4divider >= 10000) {
+	if (PIN4divider == 0 || PIN4divider > 10000) {
 		PIN4divider = 1;
 		EEPROM.put(DIGITAL_PIN4_DIVIDER_EE * 2, PIN4divider);
 	}
 	
-	if (PIN5divider == 0 || PIN5divider >= 10000) {
+	if (PIN5divider == 0 || PIN5divider > 10000) {
 		PIN5divider = 1;
 		EEPROM.put(DIGITAL_PIN5_DIVIDER_EE * 2, PIN5divider);
 	}
@@ -449,13 +450,13 @@ uint8_t readHoldingRegister(uint8_t fc, uint16_t address, uint16_t length) {
 			case DS_SENSOR14:
 			case DS_SENSOR15:
 			case DS_SENSOR16:
-				//        sensors.getAddress(tempDeviceAddress, 0);
-				if ((sensors.getTemp(sensor_address_array[address + i - DS_SENSOR1])) != 0xE480) {
-					slave.writeRegisterToBuffer(i, (uint16_t)(sensors.getTemp(sensor_address_array[address + i - DS_SENSOR1]) / 16));
-				} else {
-					slave.writeRegisterToBuffer(i, 0xFFFF);
+				{
+					// Stable signed wire format: Celsius * 8; 0x8000 means unavailable.
+					const float c = sensors.getTempC(sensor_address_array[address + i - DS_SENSOR1]);
+					const uint16_t raw = (isfinite(c) && c >= -55.0f && c <= 125.0f)
+						? (uint16_t)(int16_t)lroundf(c * 8.0f) : 0x8000u;
+					slave.writeRegisterToBuffer(i, raw);
 				}
-				//Wyswietlenie informacji
 				break;
 			case ANALOG_OUTPUT1:
 				EEPROM.get(ANALOG_OUTPUT1_EE * 2, eepromValue);          
@@ -476,50 +477,50 @@ uint8_t readHoldingRegister(uint8_t fc, uint16_t address, uint16_t length) {
 		
 		
 			case DIGITAL_PIN1_COUNTER_H:
-				slave.writeRegisterToBuffer(i,	(((int)(PIN1counter / PIN1divider) >> 16) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)((PIN1counter / (PIN1divider ? PIN1divider : 1u)) >> 16) );
 				break;
 			case DIGITAL_PIN1_COUNTER_L:
-				slave.writeRegisterToBuffer(i,	((int)(PIN1counter / PIN1divider) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)(PIN1counter / (PIN1divider ? PIN1divider : 1u)) );
 				break;
 			case DIGITAL_PIN1_DIVIDER:
 				slave.writeRegisterToBuffer(i, PIN1divider);
 				break;
 		
 			case DIGITAL_PIN2_COUNTER_H:
-				slave.writeRegisterToBuffer(i,	(((int)(PIN2counter / PIN2divider) >> 16) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)((PIN2counter / (PIN2divider ? PIN2divider : 1u)) >> 16) );
 				break;
 			case DIGITAL_PIN2_COUNTER_L:
-				slave.writeRegisterToBuffer(i,	((int)(PIN2counter / PIN2divider) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)(PIN2counter / (PIN2divider ? PIN2divider : 1u)) );
 				break;
 			case DIGITAL_PIN2_DIVIDER:
 				slave.writeRegisterToBuffer(i, PIN2divider);
 				break;
 		
 			case DIGITAL_PIN3_COUNTER_H:
-				slave.writeRegisterToBuffer(i,	(((int)(PIN3counter / PIN3divider) >> 16) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)((PIN3counter / (PIN3divider ? PIN3divider : 1u)) >> 16) );
 				break;
 			case DIGITAL_PIN3_COUNTER_L:
-				slave.writeRegisterToBuffer(i,	((int)(PIN3counter / PIN3divider) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)(PIN3counter / (PIN3divider ? PIN3divider : 1u)) );
 				break;
 			case DIGITAL_PIN3_DIVIDER:
 				slave.writeRegisterToBuffer(i, PIN3divider);
 				break;
 		
 			case DIGITAL_PIN4_COUNTER_H:
-				slave.writeRegisterToBuffer(i,	(((int)(PIN4counter / PIN4divider) >> 16) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)((PIN4counter / (PIN4divider ? PIN4divider : 1u)) >> 16) );
 				break;
 			case DIGITAL_PIN4_COUNTER_L:
-				slave.writeRegisterToBuffer(i,	((int)(PIN4counter / PIN4divider) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,	(uint16_t)(PIN4counter / (PIN4divider ? PIN4divider : 1u)) );
 				break;
 			case DIGITAL_PIN4_DIVIDER:
 				slave.writeRegisterToBuffer(i, PIN4divider);
 				break;
 		
 			case DIGITAL_PIN5_COUNTER_H:
-				slave.writeRegisterToBuffer(i, (((int)(PIN5counter / PIN5divider) >> 16) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i, (uint16_t)((PIN5counter / (PIN5divider ? PIN5divider : 1u)) >> 16) );
 				break;
 			case DIGITAL_PIN5_COUNTER_L:
-				slave.writeRegisterToBuffer(i,  ((int)(PIN5counter / PIN5divider) & 0xFFFF) );
+				slave.writeRegisterToBuffer(i,  (uint16_t)(PIN5counter / (PIN5divider ? PIN5divider : 1u)) );
 				break;
 			case DIGITAL_PIN5_DIVIDER:
 				slave.writeRegisterToBuffer(i, PIN5divider);
